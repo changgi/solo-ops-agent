@@ -77,6 +77,34 @@
         "evidence": [
           "외부 CDN 0건 (로컬 자산만)"
         ]
+      },
+      {
+        "key": "mob_390_live",
+        "status": "pass",
+        "evidence": [
+          "390px 넘침 0px (실브라우저)"
+        ]
+      },
+      {
+        "key": "tap_44_live",
+        "status": "pass",
+        "evidence": [
+          "390px 에서 44px 미만 컨트롤 0개 (전부 44×44 이상)"
+        ]
+      },
+      {
+        "key": "en_switch_live",
+        "status": "pass",
+        "evidence": [
+          "?lang=en 실브라우저 ko=0.837 en=0.006 lang=en source=-"
+        ]
+      },
+      {
+        "key": "roundtrip_live",
+        "status": "info",
+        "evidence": [
+          "KO|EN 토글을 눌러 왕복할 수 없음 — 검사 생략"
+        ]
       }
     ],
     "failed": 0,
@@ -90,5 +118,39 @@
   "score": 100.0,
   "grade": "A+",
   "pass": true,
-  "strict_pass": true
+  "strict_pass": true,
+  "live": {
+    "available": true,
+    "checks": [
+      {
+        "key": "mob_390_live",
+        "status": "pass",
+        "evidence": [
+          "390px 넘침 0px (실브라우저)"
+        ]
+      },
+      {
+        "key": "tap_44_live",
+        "status": "pass",
+        "evidence": [
+          "390px 에서 44px 미만 컨트롤 0개 (전부 44×44 이상)"
+        ]
+      },
+      {
+        "key": "en_switch_live",
+        "status": "pass",
+        "evidence": [
+          "?lang=en 실브라우저 ko=0.837 en=0.006 lang=en source=-"
+        ]
+      },
+      {
+        "key": "roundtrip_live",
+        "status": "info",
+        "evidence": [
+          "KO|EN 토글을 눌러 왕복할 수 없음 — 검사 생략"
+        ]
+      }
+    ],
+    "notes": []
+  }
 }
