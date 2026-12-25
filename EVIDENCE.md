@@ -129,7 +129,7 @@ PASS  learning: 3 accepted, 1 blocked
 - **저장소**: https://github.com/changgi/solo-ops-agent (public, MIT)
 - **라이브**: https://changgi.github.io/solo-ops-agent/ — HTTP **200**, 16,779 B (GitHub Pages `main` / `/ (root)`)
 - **커밋**: `2e28c00` v1.0.0 — 가게지기 solo-ops-agent (타산지석 8호)(52파일, 워크플로 제외) → `9700da5` Add CI workflow(`.github/workflows/ci.yml`, 64줄 — 로컬 사본 `ci/github-workflows/ci.yml` 과 같은 내용) → `ecec348` 라이브 E2E·ui-craft 실측 결과 추가 → `b8b8c7e` KO/EN 전체 전환 + 라이트 테마 대비·44px 터치 수정 → 실측 증빙 마무리 커밋
-- **CI**: GitHub Actions `success` — run `51791029799` (`9700da5`, 잡 10초 · 전체 17초) · run **`51792909170`** (`b8b8c7e`, 잡 10초 · 전체 15초) … https://github.com/changgi/solo-ops-agent/actions/runs/51792909170
+- **CI**: GitHub Actions `success` — run `51791029799` (`9700da5`, 잡 10초 · 전체 17초) · run **`51792909170`** (`b8b8c7e`, 잡 10초 · 전체 15초) · run `51793129097` (`f777f1a`, success) … https://github.com/changgi/solo-ops-agent/actions/runs/51792909170
 - **Pages build**: run `51790904508` (`2e28c00`) · `51791026588` (`9700da5`) · `51791258374` (`ecec348`) · `51792907644` (`b8b8c7e`) 모두 success
 - **라이브 E2E**: `python3 tests/e2e_ui.py --base https://changgi.github.io/solo-ops-agent --json docs/screenshots/e2e-results-live.json` → **47 / 47 통과** (테마·KO/EN 포함)
 - **라이브 ui-craft**: `audit_ui_craft.py --url https://changgi.github.io/solo-ops-agent/ --live --gate --json docs/ui-craft-live.json` → **100.0 A+** · gate ok · mob_390_live pass(390px 넘침 0) · tap_44_live pass(44px 미만 0개) · en_switch_live pass(ko 0.837 → en 0.006) (`docs/ui-craft-live.json`)
