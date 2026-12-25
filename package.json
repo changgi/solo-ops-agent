@@ -1,0 +1,16 @@
+{
+  "name": "solo-ops-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "1인 스토어·채널의 재고·업로드 한도·API 크레딧·배송 지연·마진을 감시해 실제 조치가 필요한 임계 이벤트만 제안 조치와 함께 알리고, 정상 변동·일시 스파이크·예약 입고·자동 충전은 조용히 통과시키는 운영 에이전트",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/benchmark.mjs",
+    "bench:gate": "node scripts/benchmark.mjs --gate"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
