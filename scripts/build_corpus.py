@@ -575,9 +575,77 @@ LEARNING_EPISODES = [
 ]
 
 
-def scenario_json(s):
-    return {k: s[k] for k in ("id", "title", "category", "store", "date", "summary", "events", "mustAlert")}
+EN = {
+    "S01": ("Smart Store — mini humidifier runs out within lead time",
+            "The mini humidifier has 18 left; at 12 sold a day it runs out in 1.5 days. No inbound is scheduled within the 5-day lead time."),
+    "S02": ("Coupang — camping lantern below safety stock while orders rise",
+            "The lantern's 48 units sit above the fixed threshold (30), but at 14 a day it cannot cover 5-day lead-time demand (70) plus 15 safety stock."),
+    "S03": ("Smart Store — mood lamp at 35 units, selling twice as fast",
+            "Mood lamp stock is 35. At 9 a day it runs out in 3.9 days, but lead time 4 days plus 12 safety stock needs 48."),
+    "S04": ("Coupang — tumbler at zero with 7 orders today",
+            "The tumbler hit zero stock while 7 orders came in today. Mark out of stock and block new orders."),
+    "S05": ("Smart Store — winter socks set at -2 stock",
+            "The winter socks set is at -2 (oversold). Two orders arrived ahead of stock."),
+    "S06": ("Coupang — candle at zero, no inbound scheduled",
+            "Candle stock is zero with 4 orders today and no inbound scheduled."),
+    "S07": ("YouTube — weekly upload quota falls short",
+            "YouTube upload quota has 18 left; at 5 a day it hits zero in 3.6 days while the reset is 5 days away."),
+    "S08": ("Instagram API — 42 calls left, burning 9 a day",
+            "Instagram API quota has 42 left; at 9 a day it hits zero in 4.7 days while the reset is 6 days away."),
+    "S09": ("Naver Search Ads — impression quota runs out before reset",
+            "The search-ad impression quota of 38 hits zero in 4.75 days at 8 a day; the reset is 5 days away."),
+    "S10": ("YouTube — 24 uploads left, reset in 4 days",
+            "YouTube upload quota is 24. At 7 a day it hits zero in 3.4 days, one day before the 4-day reset."),
+    "S11": ("OpenAI API — 15,000 won credit, burning 4,000 a day",
+            "OpenAI API credit is 15,000 won; at 4,000 a day it runs out in 3.75 days. No auto-recharge and the next refill is 7 days away."),
+    "S12": ("Claude API — 42,000 won balance, 7 days to refill",
+            "Claude API balance is 42,000 won. At 8,000 a day it runs out in 5.25 days while the next refill is 7 days away and there is no auto-recharge."),
+    "S13": ("OpenAI API — 36,000 won balance, burning twice as fast",
+            "OpenAI API balance is 36,000 won. At 9,000 a day (twice the usual) it runs out in 4 days while the next refill is 7 days away."),
+    "S14": ("CJ Logistics — average shipping delay 4.2 days",
+            "CJ Logistics average delay is 4.2 days, more than twice the promised 2 days. 18 delayed orders are stacked up."),
+    "S15": ("Coupang — next-day promise, 1.9 days late",
+            "Next-day (promised 1 day) items average 1.9 days late — below the fixed 2-day threshold but close to twice the promise."),
+    "S16": ("Hanjin — 5.5 days late against a 3-day promise",
+            "Hanjin average delay is 5.5 days — 1.8x the 3-day promise — with 20 delayed orders."),
+    "S17": ("Korea Post — 3.4 days late (promised 2 days)",
+            "Korea Post average delay is 3.4 days, 1.7x the 2-day promise, with 12 delayed orders."),
+    "S18": ("Smart Store — tumbler cost rise wipes out the margin",
+            "Tumbler cost rose from 9,800 to 14,200 won, leaving a -0.3% margin at 15,900 won. The price needs adjusting."),
+    "S19": ("Coupang — socks set margin 23.8%, below the 25% floor",
+            "Socks set cost rose from 6,100 to 7,000 won, cutting margin to 23.8% — below this item's 25% floor but above the fixed 20% threshold."),
+    "S20": ("Smart Store — candle fee rise leaves an 11.8% margin",
+            "Candle fee rose to 20%, cutting margin at 12,900 won to 11.8% — below the 15% floor."),
+    "S21": ("Smart Store daily check — stock, credit, carrier notice, normal",
+            "Mini humidifier stock 18 (stockout imminent) and OpenAI credit 12,000 won (running out) are the true urgent alerts. The CJ carrier notice is a judgment call since own shipping is normal; the blanket stock is healthy."),
+    "S22": ("YouTube & CJ — upload quota and shipping delay together",
+            "YouTube upload quota of 22 (zero in 3.7 days, reset in 5) and CJ average delay of 4.6 days are the true urgent alerts."),
+    "S23": ("Coupang — lantern margin breach + socks stockout imminent",
+            "Lantern cost rise cut margin to 8.7% (below the 15% floor), and socks stock at 34 runs out in 3.8 days at 9 a day."),
+    "S24": ("Coupang — a day of only normal variation",
+            "Scheduled inbound, auto-recharge, a one-day delay spike, healthy stock — all fine to quietly pass."),
+    "S25": ("Smart Store — test account and paused listing",
+            "Test-account API quota, hidden listing at zero, healthy stock above safety — all quietly passed."),
+    "S26": ("YouTube — the reset comes first",
+            "Search-ad impression quota of 25 resets in 2 days; blanket and lunch box are covered by scheduled inbound and healthy stock."),
+    "S27": ("CJ Logistics — heavy rain one-day delay spike",
+            "CJ delay spiked to 3.1 days for a day in heavy rain, but it is a transient spike; OpenAI credit auto-recharges tomorrow."),
+    "S28": ("Smart Store — scheduled inbound and a test account",
+            "Camping burner inbound arrives in 2 days; YouTube quota is a test account — no action needed."),
+    "S29": ("Smart Store — off-season socks stock (safety-stock debate)",
+            "Winter socks stock is 22. Off-season at 3 a day, the 5-day lead-time demand (15) plus 10 safety needs 25 — 3 short. Whether to lower the off-season floor is a person's call."),
+    "S30": ("Coupang — off-season camping lantern stock",
+            "Camping lantern stock is 28. Off-season at 4 a day, lead-time demand 20 plus 10 safety needs 30 — 2 short."),
+    "S31": ("Smart Store — bundle component candle stock",
+            "Candle stock of 12 runs out in 1.5 days at 8 a day, but it is a gift-set bundle component with a low standalone share."),
+    "S32": ("Smart Store — partial restock scheduled (part only)",
+            "Lunch box stock of 15 runs out in 1.5 days at 10 a day. A partial inbound of 20 arrives in 3 days; a person decides on the rest."),
+}
 
+def scenario_json(s):
+    base = {k: s[k] for k in ("id", "title", "category", "store", "date", "summary", "events", "mustAlert")}
+    title_en, summary_en = EN[s["id"]]
+    return {"id": base["id"], "title": base["title"], "titleEn": title_en, "category": base["category"], "store": base["store"], "date": base["date"], "summary": base["summary"], "summaryEn": summary_en, "events": base["events"], "mustAlert": base["mustAlert"]}
 
 def main() -> None:
     # episode 4 의 scenarioId 표기를 맞춘다
@@ -595,6 +663,7 @@ def main() -> None:
     out.append("//            shipping: promisedDays, spike, carrierNoticeOnly,")
     out.append("//            price: cost, price, feeRate, marginFloor, costFrom, costTo, promoEndsDays,")
     out.append("//            note }")
+    out.append("//   titleEn · summaryEn: English 표시용 (화면 언어 전환)")
     out.append("//   mustAlert: 사람이 반드시 알려야 하는 진짜 긴급 알림 (재고 소진 임박 · 초과 판매 · 한도 소진 · 크레딧 소진 · 배송 지연 · 마진 붕괴)")
     out.append("//               매칭: { event: 'E1', type, note }")
     out.append("//   나머지 이벤트는 모두 \"조용히 통과(quiet)\" 또는 \"판단 갈림(gray)\" 이어야 하며,")

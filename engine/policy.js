@@ -34,6 +34,7 @@ export function buildRuleCandidate(finding, reasonCode, reasonText, scenarioId, 
     id: nextRuleId(existingRules),
     reasonCode: reason.code,
     reasonText: (reasonText && reasonText.trim()) || reason.label,
+    reasonTextEn: (reasonText && reasonText.trim() && reasonText.trim() !== reason.label) ? reasonText.trim() : (reason.labelEn || reason.label),
     scope,
     effect: 'quiet',
     fromFinding: {

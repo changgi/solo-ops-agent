@@ -129,7 +129,7 @@ def main() -> None:
     L.append("")
     L.append("## 5. 검증 재현")
     L.append("")
-    L.append("- 단위 시험 (84개) — `npm test`")
+    L.append("- 단위 시험 (87개) — `npm test`")
     L.append("- 화면 E2E (Chromium, 47개 검사) — `python3 tests/e2e_ui.py --base http://127.0.0.1:8787`")
     L.append("- 벤치마크 게이트 — `node scripts/benchmark.mjs --gate --no-write`")
     L.append("- 문서 수치 대조 — `python3 scripts/verify_doc_sync.py --gate`")

@@ -49,7 +49,7 @@
       "command": "npm test",
       "expect": {
         "exit_code": 0,
-        "contains": "pass 84"
+        "contains": "pass 87"
       }
     },
     {

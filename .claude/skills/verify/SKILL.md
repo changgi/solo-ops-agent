@@ -25,7 +25,7 @@ description: "solo-ops-agent 변경이 실제로 동작하는지 E2E로 확인�
 | `index-200` | `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8787/` | `200` |
 | `app-js-200` | 같은 방법으로 `/app/app.js` | `200` |
 | `scenarios-api` | `curl -s http://127.0.0.1:8787/api/scenarios \| head -c 40` | `"count":32` |
-| `unit-tests` | `npm test` | exit 0 · `pass 84` |
+| `unit-tests` | `npm test` | exit 0 · `pass 87` |
 | `benchmark-gate` | `node scripts/benchmark.mjs --gate --no-write` | exit 0 · `PASS` |
 | `doc-sync` | `python3 scripts/verify_doc_sync.py --gate` | exit 0 · `어긋남 0` |
 

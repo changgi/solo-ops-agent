@@ -4,7 +4,8 @@ import {
   analyzeSnapshot, deriveSignals, classifyEvent, normalizeEvent,
   STATE_MACHINE, RUNBOOK, ruleMatches, VERSION, marginOf, requiredStock, daysToExhaust,
 } from '../engine/triage.js';
-import { SCENARIOS } from '../data/scenarios.js';
+import { SCENARIOS, LEARNING_EPISODES } from '../data/scenarios.js';
+import { learnFromEpisodes } from '../engine/policy.js';
 import { evaluate, predictionsFromResult } from '../engine/evaluate.js';
 
 const sc = (id) => SCENARIOS.find((s) => s.id === id);
@@ -388,4 +389,34 @@ test('trace — 각 단계는 seq·tool·label·detail·data·ms 를 가진다',
   assert.equal(r.trace[0].tool, 'normalize_snapshot');
   assert.equal(r.trace[8].tool, 'escalate_hitl');
   assert.equal(r.trace[0].data.events.length, 4);
+});
+
+test('English — opts.lang=en 이면 상세 문장·제목·제안 조치·조용히 사유가 영문', () => {
+  const r = analyzeSnapshot(sc('S21'), { rules: [], lang: 'en' });
+  assert.equal(r.lang, 'en');
+  const f = find(r, 'E1');
+  assert.ok(f.title.includes('stockout imminent'));
+  assert.ok(f.detail.includes('runs out in 1.5d'));
+  assert.ok(f.proposal.actionLabel.includes('Reorder'));
+  assert.ok(f.proposal.after.includes('Approve reorder of 65'));
+  assert.equal(f.itemLabel, 'Mini humidifier 500ml');
+  assert.ok(find(r, 'E4').quietReason.includes('safe range'));
+  assert.ok(r.title.includes('Smart Store daily check'));
+});
+
+test('English — 판단 갈림 제목·설명도 영문이고 판정은 한국어 결과와 같다', () => {
+  const ko = analyzeSnapshot(sc('S21'), { rules: [] });
+  const en = analyzeSnapshot(sc('S21'), { rules: [], lang: 'en' });
+  assert.equal(en.summary.alerts, ko.summary.alerts);
+  assert.equal(en.summary.gray, ko.summary.gray);
+  assert.ok(find(en, 'E3').title.includes('Carrier delay notice'));
+  assert.ok(find(en, 'E3').detail.includes('carrier notice'));
+  assert.ok(find(en, 'E3').proposal.actionLabel.includes('carrier notice'));
+});
+
+test('English — 학습 규칙 reasonTextEn 이 조용히 사유에 쓰인다', () => {
+  const learned = learnFromEpisodes(LEARNING_EPISODES, SCENARIOS);
+  assert.equal(learned.activeRules[0].reasonTextEn, 'Do not alert on the off-season safety-stock floor');
+  const r = analyzeSnapshot(sc('S29'), { rules: learned.activeRules, lang: 'en' });
+  assert.ok(find(r, 'E1').quietReason.includes('Learned rule R-1'));
 });

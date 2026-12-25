@@ -1,17 +1,17 @@
 # verify 결과 — solo-ops-agent (other)
 
-- 판정: **PASS** · 2.24초
+- 판정: **PASS** · 1.11초
 
 ## 빌드
 
 | 명령 | 코드 | 초 | 결과 |
 |---|---|---|---|
-| `node --check engine/triage.js && node --check engine/policy.js && node --check engine/baseline.js && node --check app/app.js && node --check app/i18n.js && node --check server/server.mjs` | 0 | 0.7 | OK |
+| `node --check engine/triage.js && node --check engine/policy.js && node --check engine/baseline.js && node --check app/app.js && node --check app/i18n.js && node --check server/server.mjs` | 0 | 0.167 | OK |
 
 ## 실행 · 준비
 
 - 명령: `HOST=127.0.0.1 PORT=8787 node server/server.mjs` → http://127.0.0.1:8787/api/health
-- 준비됨: True · 준비 시간 239 ms
+- 준비됨: True · 준비 시간 218 ms
 
 ## 확인
 
@@ -29,6 +29,6 @@
 
 | 목표 | 한도 | 잰 값 | 판정 |
 |---|---|---|---|
-| ready_ms | 1500 | 239 | OK |
+| ready_ms | 1500 | 218 | OK |
 
 못 잰 목표(통과로 세지 않음): ci_p90_minutes

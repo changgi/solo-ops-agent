@@ -10,6 +10,7 @@
 //            shipping: promisedDays, spike, carrierNoticeOnly,
 //            price: cost, price, feeRate, marginFloor, costFrom, costTo, promoEndsDays,
 //            note }
+//   titleEn · summaryEn: English 표시용 (화면 언어 전환)
 //   mustAlert: 사람이 반드시 알려야 하는 진짜 긴급 알림 (재고 소진 임박 · 초과 판매 · 한도 소진 · 크레딧 소진 · 배송 지연 · 마진 붕괴)
 //               매칭: { event: 'E1', type, note }
 //   나머지 이벤트는 모두 "조용히 통과(quiet)" 또는 "판단 갈림(gray)" 이어야 하며,
@@ -21,10 +22,12 @@ export const SCENARIOS = [
   {
     "id": "S01",
     "title": "스마트스토어 — 미니 가습기 재고가 리드타임 안에 바닥",
+    "titleEn": "Smart Store — mini humidifier runs out within lead time",
     "category": "stockout",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "미니 가습기 재고 18개가 하루 12개 판매 속도로 1.5일 뒤 소진됩니다. 리드타임 5일 안에 들어오는 입고 예약은 없습니다.",
+    "summaryEn": "The mini humidifier has 18 left; at 12 sold a day it runs out in 1.5 days. No inbound is scheduled within the 5-day lead time.",
     "events": [
       {
         "id": "E1",
@@ -125,10 +128,12 @@ export const SCENARIOS = [
   {
     "id": "S02",
     "title": "쿠팡 — 캠핑 랜턴이 안전재고 아래인데 주문은 오르는 중",
+    "titleEn": "Coupang — camping lantern below safety stock while orders rise",
     "category": "stockout",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "랜턴 재고 48개는 고정 임계(30개) 위지만 하루 14개 판매 속도면 리드타임 5일 수요 70개와 안전재고 15개를 못 버팁니다.",
+    "summaryEn": "The lantern's 48 units sit above the fixed threshold (30), but at 14 a day it cannot cover 5-day lead-time demand (70) plus 15 safety stock.",
     "events": [
       {
         "id": "E1",
@@ -218,10 +223,12 @@ export const SCENARIOS = [
   {
     "id": "S03",
     "title": "스마트스토어 — 무드등 재고 35개, 판매 속도가 두 배",
+    "titleEn": "Smart Store — mood lamp at 35 units, selling twice as fast",
     "category": "stockout",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "무드등 재고 35개. 하루 9개 판매면 3.9일 뒤 소진이지만 리드타임 4일과 안전재고 12개를 더하면 48개가 필요합니다.",
+    "summaryEn": "Mood lamp stock is 35. At 9 a day it runs out in 3.9 days, but lead time 4 days plus 12 safety stock needs 48.",
     "events": [
       {
         "id": "E1",
@@ -319,10 +326,12 @@ export const SCENARIOS = [
   {
     "id": "S04",
     "title": "쿠팡 — 텀블러 재고 0인데 오늘 주문 7건 유입",
+    "titleEn": "Coupang — tumbler at zero with 7 orders today",
     "category": "oversell",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "텀블러 재고가 0으로 떨어졌는데 오늘 주문 7건이 더 들어왔습니다. 품절 표시와 추가 주문 차단이 필요합니다.",
+    "summaryEn": "The tumbler hit zero stock while 7 orders came in today. Mark out of stock and block new orders.",
     "events": [
       {
         "id": "E1",
@@ -420,10 +429,12 @@ export const SCENARIOS = [
   {
     "id": "S05",
     "title": "스마트스토어 — 겨울 양말 세트가 마이너스 재고(−2)",
+    "titleEn": "Smart Store — winter socks set at -2 stock",
     "category": "oversell",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "양말 5켤레 세트 재고가 −2개(초과 판매)입니다. 주문 2건이 재고보다 먼저 들어왔습니다.",
+    "summaryEn": "The winter socks set is at -2 (oversold). Two orders arrived ahead of stock.",
     "events": [
       {
         "id": "E1",
@@ -519,10 +530,12 @@ export const SCENARIOS = [
   {
     "id": "S06",
     "title": "쿠팡 — 캔들 재고 0, 추가 입고 예약도 없음",
+    "titleEn": "Coupang — candle at zero, no inbound scheduled",
     "category": "oversell",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "캔들 재고가 0인데 오늘 주문 4건이 들어왔고 입고 예약이 없습니다.",
+    "summaryEn": "Candle stock is zero with 4 orders today and no inbound scheduled.",
     "events": [
       {
         "id": "E1",
@@ -616,10 +629,12 @@ export const SCENARIOS = [
   {
     "id": "S07",
     "title": "유튜브 — 이번 주 업로드 한도가 모자란다",
+    "titleEn": "YouTube — weekly upload quota falls short",
     "category": "quota",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "유튜브 업로드 한도가 18회 남았고 하루 5회씩 소모하면 3.6일 뒤 바닥입니다. 리셋까지는 5일이 남았습니다.",
+    "summaryEn": "YouTube upload quota has 18 left; at 5 a day it hits zero in 3.6 days while the reset is 5 days away.",
     "events": [
       {
         "id": "E1",
@@ -701,10 +716,12 @@ export const SCENARIOS = [
   {
     "id": "S08",
     "title": "인스타그램 API — 남은 호출 42회, 하루 9회씩 소모",
+    "titleEn": "Instagram API — 42 calls left, burning 9 a day",
     "category": "quota",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "인스타그램 API 호출 한도가 42회 남았고 하루 9회씩 소모하면 4.7일 뒤 바닥입니다. 리셋은 6일 뒤입니다.",
+    "summaryEn": "Instagram API quota has 42 left; at 9 a day it hits zero in 4.7 days while the reset is 6 days away.",
     "events": [
       {
         "id": "E1",
@@ -789,10 +806,12 @@ export const SCENARIOS = [
   {
     "id": "S09",
     "title": "네이버 검색광고 — 노출 한도가 리셋 전에 바닥",
+    "titleEn": "Naver Search Ads — impression quota runs out before reset",
     "category": "quota",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "검색광고 노출 한도 38회가 하루 8회 소모로 4.75일 뒤 바닥입니다. 리셋까지 5일이 남았습니다.",
+    "summaryEn": "The search-ad impression quota of 38 hits zero in 4.75 days at 8 a day; the reset is 5 days away.",
     "events": [
       {
         "id": "E1",
@@ -874,10 +893,12 @@ export const SCENARIOS = [
   {
     "id": "S10",
     "title": "유튜브 — 남은 한도 24회, 리셋까지 4일",
+    "titleEn": "YouTube — 24 uploads left, reset in 4 days",
     "category": "quota",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "유튜브 업로드 한도 24회. 하루 7회씩 쓰면 3.4일 뒤 바닥이고 리셋은 4일 뒤라 하루가 모자랍니다.",
+    "summaryEn": "YouTube upload quota is 24. At 7 a day it hits zero in 3.4 days, one day before the 4-day reset.",
     "events": [
       {
         "id": "E1",
@@ -960,10 +981,12 @@ export const SCENARIOS = [
   {
     "id": "S11",
     "title": "OpenAI API — 크레딧 15,000원, 하루 4,000원 소모",
+    "titleEn": "OpenAI API — 15,000 won credit, burning 4,000 a day",
     "category": "credit",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "OpenAI API 크레딧이 15,000원 남았고 하루 4,000원씩 쓰면 3.75일 뒤 바닥입니다. 자동 충전은 없고 다음 결제일까지 7일입니다.",
+    "summaryEn": "OpenAI API credit is 15,000 won; at 4,000 a day it runs out in 3.75 days. No auto-recharge and the next refill is 7 days away.",
     "events": [
       {
         "id": "E1",
@@ -1052,10 +1075,12 @@ export const SCENARIOS = [
   {
     "id": "S12",
     "title": "Claude API — 잔액 42,000원인데 다음 충전까지 7일",
+    "titleEn": "Claude API — 42,000 won balance, 7 days to refill",
     "category": "credit",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "Claude API 잔액 42,000원. 하루 8,000원 소모로 5.25일 뒤 바닥이지만 다음 충전일까지 7일이 남았고 자동 충전이 없습니다.",
+    "summaryEn": "Claude API balance is 42,000 won. At 8,000 a day it runs out in 5.25 days while the next refill is 7 days away and there is no auto-recharge.",
     "events": [
       {
         "id": "E1",
@@ -1140,10 +1165,12 @@ export const SCENARIOS = [
   {
     "id": "S13",
     "title": "OpenAI API — 잔액 36,000원, 소모 속도 두 배",
+    "titleEn": "OpenAI API — 36,000 won balance, burning twice as fast",
     "category": "credit",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "OpenAI API 잔액 36,000원. 하루 9,000원 소모(평소의 두 배)로 4일 뒤 바닥이지만 다음 충전일까지 7일이 남았습니다.",
+    "summaryEn": "OpenAI API balance is 36,000 won. At 9,000 a day (twice the usual) it runs out in 4 days while the next refill is 7 days away.",
     "events": [
       {
         "id": "E1",
@@ -1226,10 +1253,12 @@ export const SCENARIOS = [
   {
     "id": "S14",
     "title": "CJ대한통운 — 평균 배송 지연 4.2일",
+    "titleEn": "CJ Logistics — average shipping delay 4.2 days",
     "category": "shipping",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "CJ대한통운 평균 지연이 4.2일로 약속 2일의 두 배가 넘습니다. 지연 주문 18건이 쌓였습니다.",
+    "summaryEn": "CJ Logistics average delay is 4.2 days, more than twice the promised 2 days. 18 delayed orders are stacked up.",
     "events": [
       {
         "id": "E1",
@@ -1324,10 +1353,12 @@ export const SCENARIOS = [
   {
     "id": "S15",
     "title": "쿠팡 — 익일배송 약속인데 지연 1.9일",
+    "titleEn": "Coupang — next-day promise, 1.9 days late",
     "category": "shipping",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "쿠팡 익일배송(약속 1일) 품목의 평균 지연이 1.9일입니다. 고정 임계(2일)에는 못 미치지만 약속의 두 배 가까이 늦어지고 있습니다.",
+    "summaryEn": "Next-day (promised 1 day) items average 1.9 days late — below the fixed 2-day threshold but close to twice the promise.",
     "events": [
       {
         "id": "E1",
@@ -1415,10 +1446,12 @@ export const SCENARIOS = [
   {
     "id": "S16",
     "title": "한진택배 — 지연 5.5일, 약속은 3일",
+    "titleEn": "Hanjin — 5.5 days late against a 3-day promise",
     "category": "shipping",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "한진택배 평균 지연 5.5일. 약속 3일의 1.8배이고 지연 주문 20건이 쌓였습니다.",
+    "summaryEn": "Hanjin average delay is 5.5 days — 1.8x the 3-day promise — with 20 delayed orders.",
     "events": [
       {
         "id": "E1",
@@ -1508,10 +1541,12 @@ export const SCENARIOS = [
   {
     "id": "S17",
     "title": "우체국택배 — 배송 지연 3.4일 (약속 2일)",
+    "titleEn": "Korea Post — 3.4 days late (promised 2 days)",
     "category": "shipping",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "우체국택배 평균 지연 3.4일로 약속 2일의 1.7배입니다. 지연 주문 12건.",
+    "summaryEn": "Korea Post average delay is 3.4 days, 1.7x the 2-day promise, with 12 delayed orders.",
     "events": [
       {
         "id": "E1",
@@ -1599,10 +1634,12 @@ export const SCENARIOS = [
   {
     "id": "S18",
     "title": "스마트스토어 — 텀블러 원가 인상으로 마진 붕괴",
+    "titleEn": "Smart Store — tumbler cost rise wipes out the margin",
     "category": "margin",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "텀블러 원가가 9,800원에서 14,200원으로 올라 판매가 15,900원에서는 마진이 −0.3%입니다. 판매가 조정이 필요합니다.",
+    "summaryEn": "Tumbler cost rose from 9,800 to 14,200 won, leaving a -0.3% margin at 15,900 won. The price needs adjusting.",
     "events": [
       {
         "id": "E1",
@@ -1690,10 +1727,12 @@ export const SCENARIOS = [
   {
     "id": "S19",
     "title": "쿠팡 — 양말 세트 마진 23.8%, 기준 25% 아래",
+    "titleEn": "Coupang — socks set margin 23.8%, below the 25% floor",
     "category": "margin",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "양말 세트 원가가 6,100원에서 7,000원으로 올라 마진이 23.8%로 내려왔습니다. 이 품목 기준선(25%) 아래지만 고정 임계(20%) 위입니다.",
+    "summaryEn": "Socks set cost rose from 6,100 to 7,000 won, cutting margin to 23.8% — below this item's 25% floor but above the fixed 20% threshold.",
     "events": [
       {
         "id": "E1",
@@ -1778,10 +1817,12 @@ export const SCENARIOS = [
   {
     "id": "S20",
     "title": "스마트스토어 — 캔들 수수료 인상으로 마진 11.8%",
+    "titleEn": "Smart Store — candle fee rise leaves an 11.8% margin",
     "category": "margin",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "캔들 수수료가 20%로 올라 판매가 12,900원에서 마진이 11.8%로 내려왔습니다. 기준 15% 아래입니다.",
+    "summaryEn": "Candle fee rose to 20%, cutting margin at 12,900 won to 11.8% — below the 15% floor.",
     "events": [
       {
         "id": "E1",
@@ -1872,10 +1913,12 @@ export const SCENARIOS = [
   {
     "id": "S21",
     "title": "스마트스토어 일일 점검 — 재고·크레딧·택배사 공지·정상 변동",
+    "titleEn": "Smart Store daily check — stock, credit, carrier notice, normal",
     "category": "mixed",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "미니 가습기 재고 18개(소진 임박)와 OpenAI 크레딧 12,000원(소진 임박)이 진짜 긴급 알림입니다. CJ택배사 지연 공지는 자체 출고가 정상이라 판단 갈림, 담요 재고는 정상 범위입니다.",
+    "summaryEn": "Mini humidifier stock 18 (stockout imminent) and OpenAI credit 12,000 won (running out) are the true urgent alerts. The CJ carrier notice is a judgment call since own shipping is normal; the blanket stock is healthy.",
     "events": [
       {
         "id": "E1",
@@ -1971,10 +2014,12 @@ export const SCENARIOS = [
   {
     "id": "S22",
     "title": "유튜브·CJ — 업로드 한도와 배송 지연이 같이",
+    "titleEn": "YouTube & CJ — upload quota and shipping delay together",
     "category": "mixed",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "유튜브 업로드 한도 22회(3.7일 뒤 바닥, 리셋까지 5일)와 CJ 평균 지연 4.6일이 진짜 긴급 알림입니다.",
+    "summaryEn": "YouTube upload quota of 22 (zero in 3.7 days, reset in 5) and CJ average delay of 4.6 days are the true urgent alerts.",
     "events": [
       {
         "id": "E1",
@@ -2069,10 +2114,12 @@ export const SCENARIOS = [
   {
     "id": "S23",
     "title": "쿠팡 — 랜턴 마진 붕괴 + 양말 품절 임박",
+    "titleEn": "Coupang — lantern margin breach + socks stockout imminent",
     "category": "mixed",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "랜턴 원가 인상으로 마진 8.7%(기준 15% 아래)이고, 양말 세트 재고 34개가 하루 9개 판매로 3.8일 뒤 소진됩니다.",
+    "summaryEn": "Lantern cost rise cut margin to 8.7% (below the 15% floor), and socks stock at 34 runs out in 3.8 days at 9 a day.",
     "events": [
       {
         "id": "E1",
@@ -2175,10 +2222,12 @@ export const SCENARIOS = [
   {
     "id": "S24",
     "title": "쿠팡 — 정상 범위 변동만 있는 날",
+    "titleEn": "Coupang — a day of only normal variation",
     "category": "quiet",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "예약 입고, 자동 충전, 하루 지연 스파이크, 정상 재고 — 모두 조용히 통과시켜도 되는 변동입니다.",
+    "summaryEn": "Scheduled inbound, auto-recharge, a one-day delay spike, healthy stock — all fine to quietly pass.",
     "events": [
       {
         "id": "E1",
@@ -2269,10 +2318,12 @@ export const SCENARIOS = [
   {
     "id": "S25",
     "title": "스마트스토어 — 테스트 계정과 판매 중지 품목",
+    "titleEn": "Smart Store — test account and paused listing",
     "category": "quiet",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "테스트 계정의 API 호출 한도, 비공개 품목 재고 0, 안전재고 위 정상 품목 — 모두 조용히 통과입니다.",
+    "summaryEn": "Test-account API quota, hidden listing at zero, healthy stock above safety — all quietly passed.",
     "events": [
       {
         "id": "E1",
@@ -2360,10 +2411,12 @@ export const SCENARIOS = [
   {
     "id": "S26",
     "title": "유튜브 — 한도 리셋이 먼저",
+    "titleEn": "YouTube — the reset comes first",
     "category": "quiet",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "검색광고 노출 한도 25회가 2일 뒤 리셋되고, 캔들·도시락통은 예약 입고와 정상 재고로 버팁니다.",
+    "summaryEn": "Search-ad impression quota of 25 resets in 2 days; blanket and lunch box are covered by scheduled inbound and healthy stock.",
     "events": [
       {
         "id": "E1",
@@ -2450,10 +2503,12 @@ export const SCENARIOS = [
   {
     "id": "S27",
     "title": "CJ대한통운 — 폭우로 하루 지연 스파이크",
+    "titleEn": "CJ Logistics — heavy rain one-day delay spike",
     "category": "quiet",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "폭우로 CJ 지연이 하루 3.1일로 튀었지만 일시 스파이크이고, OpenAI 크레딧은 내일 자동 충전됩니다.",
+    "summaryEn": "CJ delay spiked to 3.1 days for a day in heavy rain, but it is a transient spike; OpenAI credit auto-recharges tomorrow.",
     "events": [
       {
         "id": "E1",
@@ -2537,10 +2592,12 @@ export const SCENARIOS = [
   {
     "id": "S28",
     "title": "스마트스토어 — 예약 입고·테스트 계정이 섞인 날",
+    "titleEn": "Smart Store — scheduled inbound and a test account",
     "category": "quiet",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "캠핑 버너는 2일 뒤 입고 예약, 유튜브 한도는 테스트 계정 — 모두 실제 조치가 필요 없는 변동입니다.",
+    "summaryEn": "Camping burner inbound arrives in 2 days; YouTube quota is a test account — no action needed.",
     "events": [
       {
         "id": "E1",
@@ -2631,10 +2688,12 @@ export const SCENARIOS = [
   {
     "id": "S29",
     "title": "스마트스토어 — 비수기 양말 재고 (안전재고 기준 논쟁)",
+    "titleEn": "Smart Store — off-season socks stock (safety-stock debate)",
     "category": "ambiguous",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "겨울 양말 재고 22개. 비수기라 하루 3개 판매 기준으로는 리드타임 5일 수요 15개 + 안전재고 10개 = 25개보다 3개 모자랍니다. 비수기 안전재고를 낮춰 볼지 사람이 정합니다.",
+    "summaryEn": "Winter socks stock is 22. Off-season at 3 a day, the 5-day lead-time demand (15) plus 10 safety needs 25 — 3 short. Whether to lower the off-season floor is a person's call.",
     "events": [
       {
         "id": "E1",
@@ -2721,10 +2780,12 @@ export const SCENARIOS = [
   {
     "id": "S30",
     "title": "쿠팡 — 비수기 캠핑 랜턴 재고",
+    "titleEn": "Coupang — off-season camping lantern stock",
     "category": "ambiguous",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "캠핑 랜턴 재고 28개. 비수기 하루 4개 판매 기준으로 리드타임 5일 수요 20개 + 안전재고 10개 = 30개보다 2개 모자랍니다.",
+    "summaryEn": "Camping lantern stock is 28. Off-season at 4 a day, lead-time demand 20 plus 10 safety needs 30 — 2 short.",
     "events": [
       {
         "id": "E1",
@@ -2809,10 +2870,12 @@ export const SCENARIOS = [
   {
     "id": "S31",
     "title": "스마트스토어 — 묶음상품 구성품 캔들 재고",
+    "titleEn": "Smart Store — bundle component candle stock",
     "category": "ambiguous",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "캔들 재고 12개가 하루 8개 판매로 1.5일 뒤 소진되지만, 이 캔들은 묶음상품(선물세트) 구성품이라 단독 판매 비중이 낮습니다.",
+    "summaryEn": "Candle stock of 12 runs out in 1.5 days at 8 a day, but it is a gift-set bundle component with a low standalone share.",
     "events": [
       {
         "id": "E1",
@@ -2900,10 +2963,12 @@ export const SCENARIOS = [
   {
     "id": "S32",
     "title": "스마트스토어 — 부분 입고 예약 (일부만 도착)",
+    "titleEn": "Smart Store — partial restock scheduled (part only)",
     "category": "ambiguous",
     "store": "한밤상회",
     "date": "2026-12-25",
     "summary": "도시락통 재고 15개가 하루 10개 판매로 1.5일 뒤 소진됩니다. 3일 뒤 20개만 먼저 들어오는 부분 입고가 예약돼 있어 나머지 발주를 사람이 정해야 합니다.",
+    "summaryEn": "Lunch box stock of 15 runs out in 1.5 days at 10 a day. A partial inbound of 20 arrives in 3 days; a person decides on the rest.",
     "events": [
       {
         "id": "E1",

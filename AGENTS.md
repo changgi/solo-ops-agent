@@ -5,7 +5,7 @@
 ## 빠른 명령
 
 ```bash
-npm test                                        # 단위 시험 84개 (node:test)
+npm test                                        # 단위 시험 87개 (node:test)
 node scripts/benchmark.mjs --gate --no-write    # 벤치마크 게이트 (보고서는 쓰지 않음)
 node scripts/benchmark.mjs                      # 벤치마크 7회 반복 → reports/benchmark.json · .js
 python3 scripts/build_corpus.py                 # 코퍼스 32개 시나리오 다시 생성

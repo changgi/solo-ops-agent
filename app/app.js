@@ -7,6 +7,7 @@ import { analyzeSnapshot, VERSION } from '../engine/triage.js';
 import { buildRuleCandidate, validateCandidate, learnFromEpisodes } from '../engine/policy.js';
 import {
   REJECT_REASONS, REASON_LABELS, QUIET_LABELS, GRAY_LABELS,
+  REASON_LABELS_EN, QUIET_LABELS_EN, GRAY_LABELS_EN, itemName, channelName, labelOf,
 } from '../engine/lexicon.js';
 import { BENCHMARK } from '../reports/benchmark.js';
 import { escapeHtml, won, d1 } from '../engine/text.js';
@@ -25,6 +26,22 @@ const CAT_LABEL = {
 const CAT_ORDER = ['stockout', 'oversell', 'quota', 'credit', 'shipping', 'margin', 'mixed', 'quiet', 'ambiguous'];
 const KIND_LABEL = { stock: '재고', quota: '업로드·호출 한도', credit: 'API 크레딧', shipping: '배송 지연', price: '가격·마진' };
 const TYPE_LABEL = { ...REASON_LABELS, ...QUIET_LABELS, ...GRAY_LABELS };
+const KIND_LABEL_EN = { stock: 'stock', quota: 'upload / call quota', credit: 'API credit', shipping: 'shipping', price: 'price / margin' };
+
+const enNow = () => state.lang === 'en';
+const reasonLabel = (k) => labelOf(REASON_LABELS, REASON_LABELS_EN, k, enNow());
+const quietLabel = (k) => labelOf(QUIET_LABELS, QUIET_LABELS_EN, k, enNow());
+const grayLabel = (k) => labelOf(GRAY_LABELS, GRAY_LABELS_EN, k, enNow());
+const catLabel = (k) => (enNow() ? (EN_DYN[CAT_LABEL[k]] || CAT_LABEL[k]) : CAT_LABEL[k]);
+const kindL = (k) => (enNow() ? (KIND_LABEL_EN[k] || k) : (KIND_LABEL[k] || k));
+const titleOf = (sc) => (enNow() ? (sc.titleEn || sc.title) : sc.title);
+const summaryOf = (sc) => (enNow() ? (sc.summaryEn || sc.summary) : sc.summary);
+const itemL = (it) => itemName(it, enNow());
+const chanL = (c) => channelName(c, enNow());
+const rejectLabelOf = (code) => {
+  const r = REJECT_REASONS.find((x) => x.code === code);
+  return r ? (enNow() ? (r.labelEn || r.label) : r.label) : code;
+};
 
 // ── 표시 도우미 (KO/EN) ──
 const state = {
@@ -116,6 +133,8 @@ function setLang(lang) {
   const btn = $('#lang-toggle');
   if (btn) btn.textContent = state.lang === 'en' ? '한국어' : 'EN';
   applyStaticLang();
+  state.last = analyzeSnapshot(currentScenario(), { rules: state.active, lang: state.lang });
+  state.lastValidation = null; state.rejectOpen = null;
   refreshDynamic();
   if (state.view === 'replay') renderReplay();
 }
@@ -138,8 +157,9 @@ function setTheme(theme) {
 // ────────────────────────────── 운영 점검 화면 ──────────────────────────────
 
 function shortTitle(s) {
-  const parts = s.title.split(' — ');
-  return parts.length > 1 ? parts.slice(1).join(' — ') : s.title;
+  const t = titleOf(s);
+  const parts = t.split(' — ');
+  return parts.length > 1 ? parts.slice(1).join(' — ') : t;
 }
 
 function renderScenarioList() {
@@ -148,7 +168,7 @@ function renderScenarioList() {
   for (const cat of CAT_ORDER) {
     const items = SCENARIOS.filter((s) => s.category === cat);
     if (!items.length) continue;
-    html += `<div class="group">${esc(L(CAT_LABEL[cat], (EN_DYN[CAT_LABEL[cat]] || CAT_LABEL[cat])))} · ${items.length}</div>`;
+    html += `<div class="group">${esc(catLabel(cat))} · ${items.length}</div>`;
     for (const s of items) {
       html += `<button type="button" class="scenario-item" data-scenario="${esc(s.id)}" aria-pressed="${s.id === state.selected ? 'true' : 'false'}"><span class="sid">${esc(s.id)}</span>${esc(shortTitle(s))}</button>`;
     }
@@ -197,20 +217,20 @@ function snapshotPanel(sc) {
     `<span class="chip neutral">${esc(sc.date)}</span>`,
     `<span class="chip neutral">${channels.length}${L('개 채널', ' channels')}</span>`,
   ].join('');
-  const rows = sc.events.map((ev) => `<li><span class="ci-name">${esc(ev.channel)} · ${esc(ev.item)}</span><span class="ci-meta">${esc(KIND_LABEL[ev.kind] || ev.kind)} · ${esc(ev.sku)}</span></li>`).join('');
+  const rows = sc.events.map((ev) => `<li><span class="ci-name">${esc(chanL(ev.channel))} · ${esc(itemL(ev.item))}</span><span class="ci-meta">${esc(kindL(ev.kind))} · ${esc(ev.sku)}</span></li>`).join('');
   return `<div class="snapshot">
     <div class="snapshot-head"><span class="lbl">${esc(L('하루 점검 스냅샷', 'Daily ops snapshot'))}</span>${chips}</div>
-    <p class="snapshot-notes">${esc(sc.summary || '')}</p>
+    <p class="snapshot-notes">${esc(summaryOf(sc) || '')}</p>
     <ul class="snapshot-items">${rows}</ul>
   </div>`;
 }
 
 function eventMeta(ev) {
-  const bits = [KIND_LABEL[ev.kind] || ev.kind];
+  const bits = [kindL(ev.kind)];
   if (ev.account === 'test') bits.push(L('테스트 계정', 'test account'));
   if (ev.status === 'paused') bits.push(L('판매 일시중지', 'paused'));
   if (ev.status === 'hidden') bits.push(L('비공개', 'hidden'));
-  if (ev.note) bits.push(ev.note);
+  if (ev.note && !enNow()) bits.push(ev.note);
   return bits;
 }
 
@@ -226,9 +246,9 @@ function eventCard(ev, finding) {
   return `<article class="line" data-event="${esc(ev.id)}">
     <div class="line-head">
       <span class="eid">${esc(ev.id)}</span>
-      <span class="lamount">${esc(ev.channel)} · ${esc(ev.sku)}</span>
+      <span class="lamount">${esc(chanL(ev.channel))} · ${esc(ev.sku)}</span>
     </div>
-    <h3 class="etitle">${esc(ev.item)} · ${esc(metricLine(ev))}</h3>
+    <h3 class="etitle">${esc(itemL(ev.item))} · ${esc(metricLine(ev))}</h3>
     <div class="line-meta">${esc(eventMeta(ev).join(' · '))}</div>
     <div class="actions"><span class="decision-tag">${esc(L('판정', 'Verdict'))}</span>${verdictChip(finding)}</div>
   </article>`;
@@ -239,8 +259,8 @@ function renderScenario() {
   const res = state.last && state.last.scenarioId === sc.id ? state.last : null;
   const byEvent = {};
   if (res) res.findings.forEach((f) => { byEvent[f.eventId] = f; });
-  $('#sc-title').textContent = `${sc.id} · ${sc.title}`;
-  $('#sc-meta').textContent = `${CAT_LABEL[sc.category]} · ${sc.store} · ${sc.date} · ${L('이벤트', 'events')} ${sc.events.length}${L('건', '')} · ${L('정답 긴급 알림', 'true urgent alerts')} ${sc.mustAlert.length}${L('건', '')}`;
+  $('#sc-title').textContent = `${sc.id} · ${titleOf(sc)}`;
+  $('#sc-meta').textContent = `${catLabel(sc.category)} · ${sc.store} · ${sc.date} · ${L('이벤트', 'events')} ${sc.events.length}${L('건', '')} · ${L('정답 긴급 알림', 'true urgent alerts')} ${sc.mustAlert.length}${L('건', '')}`;
   $('#sc-snapshot').innerHTML = snapshotPanel(sc);
   $('#sc-events').innerHTML = `<div class="line-list">${sc.events.map((ev) => eventCard(ev, byEvent[ev.id])).join('')}</div>`;
   translateTree($('#sc-meta').parentElement);
@@ -292,7 +312,7 @@ function evidenceTable(f) {
       [L('마진', 'Margin'), s.margin == null ? '—' : `${d1(s.margin * 100)}%`, `${d1(ev.marginFloor * 100)}%`],
     ];
   }
-  const meta = `${L('관측 이벤트', 'Observed event')} ${ev.id} · ${ev.channel} · ${ev.item} (${ev.sku})${ev.note ? ` · ${ev.note}` : ''}`;
+  const meta = `${L('관측 이벤트', 'Observed event')} ${ev.id} · ${chanL(ev.channel)} · ${itemL(ev.item)} (${ev.sku})${ev.note && !enNow() ? ` · ${ev.note}` : ''}`;
   return `<div class="diff">
     <span class="lbl">${esc(meta)}</span>
     <table class="cmp">
@@ -305,7 +325,7 @@ function evidenceTable(f) {
 function rejectBoxHtml(f) {
   const options = REJECT_REASONS.map((r, i) => `<label class="reason-option">
       <input type="radio" name="reason-${esc(f.id)}" value="${esc(r.code)}" ${i === 0 ? 'checked' : ''} />
-      <span><span class="rl">${esc(r.label)}</span><span class="rh">${esc(r.hint)}</span></span>
+      <span><span class="rl">${esc(enNow() ? (r.labelEn || r.label) : r.label)}</span><span class="rh">${esc(enNow() ? (r.hintEn || r.hint) : r.hint)}</span></span>
     </label>`).join('');
   return `<div class="reject-box" data-reject-for="${esc(f.id)}">
     <fieldset>
@@ -324,7 +344,7 @@ function validationHtml(v) {
   const val = v.validation;
   const pass = val.passed;
   const miss = val.missList && val.missList.length
-    ? `<ul>${val.missList.map((m) => `<li>${esc(m.scenarioId)} ${esc(m.title)} — ${esc(L('이벤트', 'event'))} ${esc(m.event || '')} · ${esc(REASON_LABELS[m.type] || m.type)} ${esc(m.note || '')}</li>`).join('')}</ul>` : '';
+    ? `<ul>${val.missList.map((m) => `<li>${esc(m.scenarioId)} ${esc(m.title)} — ${esc(L('이벤트', 'event'))} ${esc(m.event || '')} · ${esc(reasonLabel(m.type))} ${esc(m.note || '')}</li>`).join('')}</ul>` : '';
   const fixed = val.fpFixed && val.fpFixed.length
     ? `<ul>${val.fpFixed.slice(0, 4).map((x) => `<li>${esc(x.scenarioId)} · ${esc((x.text || '').slice(0, 70))}</li>`).join('')}</ul>` : '';
   return `<div class="validation ${pass ? 'pass' : 'fail'}">
@@ -355,14 +375,14 @@ function findingCard(f) {
   if (isQuiet) {
     badge = f.ruleId
       ? `<span class="chip quiet">${esc(L('학습 규칙으로 조용히', 'Quiet by learned rule'))}</span><span class="chip neutral">${esc(f.ruleId)}</span>`
-      : `<span class="chip quiet">${esc(L('조용히 통과', 'Quietly passed'))}</span><span class="chip neutral">${esc(f.runbookId)}</span><span class="chip neutral">${esc(QUIET_LABELS[f.quietClass] || f.quietClass)}</span>`;
+      : `<span class="chip quiet">${esc(L('조용히 통과', 'Quietly passed'))}</span><span class="chip neutral">${esc(f.runbookId)}</span><span class="chip neutral">${esc(quietLabel(f.quietClass))}</span>`;
   } else {
-    badge = `<span class="chip ${isGray ? 'warn' : 'alert'}">${esc(isGray ? L('판단 갈림', 'Judgment call') : L('알림', 'Alert'))}</span><span class="chip neutral">${esc(f.runbookId)}</span><span class="chip neutral">${esc(REASON_LABELS[f.reasonType] || f.reasonType)}</span>`;
+    badge = `<span class="chip ${isGray ? 'warn' : 'alert'}">${esc(isGray ? L('판단 갈림', 'Judgment call') : L('알림', 'Alert'))}</span><span class="chip neutral">${esc(f.runbookId)}</span><span class="chip neutral">${esc(reasonLabel(f.reasonType))}</span>`;
   }
   const meta = [];
-  meta.push(`${f.eventId} · ${f.channel} · ${f.sku} · ${f.item}`);
+  meta.push(`${f.eventId} · ${f.channelLabel || chanL(f.channel)} · ${f.sku} · ${f.itemLabel || itemL(f.item)}`);
   if (isQuiet && f.quietReason) meta.push(f.quietReason);
-  if (isGray && f.grayClass) meta.push(GRAY_LABELS[f.grayClass] || f.grayClass);
+  if (isGray && f.grayClass) meta.push(grayLabel(f.grayClass));
   let actions = '';
   if (!isQuiet) {
     if (dec && dec.decision === 'approve') {
@@ -419,7 +439,7 @@ function renderResult() {
 
 function runSelected() {
   const sc = currentScenario();
-  state.last = analyzeSnapshot(sc, { rules: state.active });
+  state.last = analyzeSnapshot(sc, { rules: state.active, lang: state.lang });
   state.step = 0; state.rejectOpen = null;
   renderScenarioList(); renderScenario(); renderResult(); renderReplay(); updateHeroStats();
 }
@@ -458,7 +478,7 @@ function submitReject(fid) {
   state.lastValidation = { scenarioId: sc.id, findingId: fid, rule: candidate, validation };
   state.rejectOpen = null;
   save();
-  state.last = analyzeSnapshot(sc, { rules: state.active });
+  state.last = analyzeSnapshot(sc, { rules: state.active, lang: state.lang });
   renderScenario(); renderResult(); renderRules(); renderReplay();
   const vbox = document.querySelector(`[data-fid="${fid}"] .validation`) || document.querySelector('.validation');
   if (vbox && vbox.scrollIntoView) vbox.scrollIntoView({ block: 'nearest' });
@@ -523,13 +543,15 @@ function startPlay() {
 function scopeDesc(scope) {
   if (!scope) return '';
   if (scope.exact) {
-    const g = scope.grayClass ? ` / ${GRAY_LABELS[scope.grayClass] || scope.grayClass}` : '';
-    return `이 이벤트 한 건에만 · 시나리오 ${scope.scenarioId || ''} · 이벤트 ${scope.eventId || ''} · ${REASON_LABELS[scope.reasonType] || scope.reasonType || ''}${g}`;
+    const g = scope.grayClass ? ` / ${grayLabel(scope.grayClass)}` : '';
+    return enNow()
+      ? `this event only · scenario ${scope.scenarioId || ''} · event ${scope.eventId || ''} · ${reasonLabel(scope.reasonType || '')}${g}`
+      : `이 이벤트 한 건에만 · 시나리오 ${scope.scenarioId || ''} · 이벤트 ${scope.eventId || ''} · ${REASON_LABELS[scope.reasonType] || scope.reasonType || ''}${g}`;
   }
   const parts = [];
-  if (scope.reasonType) parts.push(`알림 유형 ${REASON_LABELS[scope.reasonType] || scope.reasonType}`);
-  if (scope.grayClass) parts.push(`판단 갈림 분류 ${GRAY_LABELS[scope.grayClass] || scope.grayClass}`);
-  return parts.join(' · ') || '전체';
+  if (scope.reasonType) parts.push(enNow() ? `alert type ${reasonLabel(scope.reasonType)}` : `알림 유형 ${REASON_LABELS[scope.reasonType] || scope.reasonType}`);
+  if (scope.grayClass) parts.push(enNow() ? `judgment class ${grayLabel(scope.grayClass)}` : `판단 갈림 분류 ${GRAY_LABELS[scope.grayClass] || scope.grayClass}`);
+  return parts.join(' · ') || L('전체', 'all');
 }
 
 function ruleCard(r) {
@@ -543,11 +565,11 @@ function ruleCard(r) {
   const cls = r.status === 'blocked' ? 'alert' : 'ok';
   const from = r.fromFinding ? `${esc(L('출처', 'From'))} ${esc(r.fromFinding.scenarioId)} · ${esc(L('이벤트', 'event'))} ${esc(r.fromFinding.eventId || '')} · ${esc(r.fromFinding.title || '')}` : '';
   const missList = v && v.missList && v.missList.length
-    ? `<div class="vb" style="margin-top: 8px"><b>${esc(L('차단 사유 — 놓치게 되는 정답 긴급 알림', 'Why blocked — true urgent alerts that would be missed'))}</b><ul>${v.missList.map((m) => `<li>${esc(m.scenarioId)} ${esc(m.title)} · ${esc(L('이벤트', 'event'))} ${esc(m.event || '')} ${esc(REASON_LABELS[m.type] || m.type)} ${esc(m.note || '')}</li>`).join('')}</ul></div>` : '';
+    ? `<div class="vb" style="margin-top: 8px"><b>${esc(L('차단 사유 — 놓치게 되는 정답 긴급 알림', 'Why blocked — true urgent alerts that would be missed'))}</b><ul>${v.missList.map((m) => `<li>${esc(m.scenarioId)} ${esc(m.title)} · ${esc(L('이벤트', 'event'))} ${esc(m.event || '')} ${esc(reasonLabel(m.type))} ${esc(m.note || '')}</li>`).join('')}</ul></div>` : '';
   const fixed = v && v.fpFixed && v.fpFixed.length
     ? `<div class="vb" style="margin-top: 8px"><b>${esc(L('조용히 내려간 오탐', 'False alarms quieted'))}</b><ul>${v.fpFixed.slice(0, 5).map((x) => `<li>${esc(x.scenarioId)} ${esc((x.text || '').slice(0, 80))}</li>`).join('')}</ul></div>` : '';
   return `<article class="rule">
-    <div class="rule-head"><span class="rule-id">${esc(r.id)}</span><span class="chip ${cls}">${esc(r.status === 'blocked' ? L('차단됨', 'Blocked') : L('활성', 'Active'))}</span><strong>${esc(r.reasonText)}</strong></div>
+    <div class="rule-head"><span class="rule-id">${esc(r.id)}</span><span class="chip ${cls}">${esc(r.status === 'blocked' ? L('차단됨', 'Blocked') : L('활성', 'Active'))}</span><strong>${esc(enNow() ? (r.reasonTextEn || r.reasonText) : r.reasonText)}</strong></div>
     <div class="rule-scope">${esc(L('규칙 범위', 'Rule scope'))} — ${esc(scopeDesc(r.scope))}</div>
     <div class="why">${from}</div>
     ${stats}${missList}${fixed}
@@ -561,7 +583,7 @@ function renderRules() {
   $('#blocked-rules').innerHTML = state.blocked.length ? state.blocked.map(ruleCard).join('') : `<p class="empty">${esc(L('차단된 후보가 없습니다.', 'No blocked candidates.'))}</p>`;
   const eps = BENCHMARK.learning.episodes;
   $('#learning-log').innerHTML = eps.map((e) => `<article class="rule">
-      <div class="rule-head"><span class="rule-id">${esc(e.scenarioId)}</span><span class="chip ${e.accepted ? 'ok' : 'alert'}">${esc(e.accepted ? L('규칙 활성화', 'Rule activated') : L('규칙 차단', 'Rule blocked'))}</span><span class="chip neutral">${esc(REJECT_REASONS.find((r) => r.code === e.reasonCode)?.label || e.reasonCode)}</span>${e.ruleId ? `<span class="rule-id">${esc(e.ruleId)}</span>` : ''}<strong>${esc(e.message)}</strong></div>
+      <div class="rule-head"><span class="rule-id">${esc(e.scenarioId)}</span><span class="chip ${e.accepted ? 'ok' : 'alert'}">${esc(e.accepted ? L('규칙 활성화', 'Rule activated') : L('규칙 차단', 'Rule blocked'))}</span><span class="chip neutral">${esc(rejectLabelOf(e.reasonCode))}</span>${e.ruleId ? `<span class="rule-id">${esc(e.ruleId)}</span>` : ''}<strong>${esc(e.message)}</strong></div>
       <p class="why">${esc(e.why)}</p>
     </article>`).join('');
   const ds = state.decisions.slice().reverse();
@@ -597,16 +619,16 @@ function renderBench() {
   const runs = s.agentLearned.perRun.map((r, i) => `<tr><td class="num">${i + 1}</td><td class="num">${r.precision.toFixed(3)}</td><td class="num">${r.recall.toFixed(3)}</td><td class="num">${r.f1.toFixed(3)}</td><td class="num">${r.tp}</td><td class="num">${r.fp}</td><td class="num">${r.fn}</td><td class="num">${r.meanLatencyMs.toFixed(3)}</td></tr>`).join('');
   const ps = (sysName, i) => { const x = s[sysName].perScenario[i]; return `${x.fp}/${x.fn}`; };
   const tableRows = SCENARIOS.map((sc, i) => {
-    const cat = CAT_LABEL[sc.category] || sc.category;
+    const cat = catLabel(sc.category);
     const a = s.agentLearned.perScenario[i];
     const mark = a.fp || a.fn ? ' style="background: var(--warn-soft)"' : '';
-    return `<tr${mark}><td class="num">${esc(sc.id)}</td><td class="wrap">${esc(sc.title)}</td><td>${esc(cat)}</td><td class="num">${ps('baseline', i)}</td><td class="num">${ps('agentBase', i)}</td><td class="num">${ps('agentLearned', i)}</td></tr>`;
+    return `<tr${mark}><td class="num">${esc(sc.id)}</td><td class="wrap">${esc(titleOf(sc))}</td><td>${esc(cat)}</td><td class="num">${ps('baseline', i)}</td><td class="num">${ps('agentBase', i)}</td><td class="num">${ps('agentLearned', i)}</td></tr>`;
   }).join('');
-  const learnRows = b.learning.episodes.map((e) => `<tr><td class="num">${esc(e.scenarioId)}</td><td class="num">${esc(e.eventId || '')}</td><td>${esc(REJECT_REASONS.find((r) => r.code === e.reasonCode)?.label || e.reasonCode)}</td><td>${e.accepted ? `${L('활성화', 'activated')} ${esc(e.ruleId || '')}` : `${L('차단', 'blocked')} ${esc(e.ruleId || '')}`}</td><td class="wrap">${esc(e.message)}</td></tr>`).join('');
-  const catChips = Object.entries(b.corpus.byCategory).map(([k, v]) => `<span class="chip neutral">${esc(CAT_LABEL[k] || k)} ${v}</span>`).join(' ');
-  const typeChips = Object.entries(b.corpus.mustByType).map(([k, v]) => `<span class="chip neutral">${esc(REASON_LABELS[k] || k)} ${v}</span>`).join(' ');
-  const quietChips = Object.entries(b.corpus.quietByClass).map(([k, v]) => `<span class="chip neutral">${esc(QUIET_LABELS[k] || k)} ${v}</span>`).join(' ');
-  const grayChips = Object.entries(b.corpus.grayByClass).map(([k, v]) => `<span class="chip neutral">${esc(GRAY_LABELS[k] || k)} ${v}</span>`).join(' ');
+  const learnRows = b.learning.episodes.map((e) => `<tr><td class="num">${esc(e.scenarioId)}</td><td class="num">${esc(e.eventId || '')}</td><td>${esc(rejectLabelOf(e.reasonCode))}</td><td>${e.accepted ? `${L('활성화', 'activated')} ${esc(e.ruleId || '')}` : `${L('차단', 'blocked')} ${esc(e.ruleId || '')}`}</td><td class="wrap">${esc(e.message)}</td></tr>`).join('');
+  const catChips = Object.entries(b.corpus.byCategory).map(([k, v]) => `<span class="chip neutral">${esc(catLabel(k))} ${v}</span>`).join(' ');
+  const typeChips = Object.entries(b.corpus.mustByType).map(([k, v]) => `<span class="chip neutral">${esc(reasonLabel(k))} ${v}</span>`).join(' ');
+  const quietChips = Object.entries(b.corpus.quietByClass).map(([k, v]) => `<span class="chip neutral">${esc(quietLabel(k))} ${v}</span>`).join(' ');
+  const grayChips = Object.entries(b.corpus.grayByClass).map(([k, v]) => `<span class="chip neutral">${esc(grayLabel(k))} ${v}</span>`).join(' ');
   const lat = s.agentLearned.latencyMs;
   const baseLat = s.baseline.latencyMs;
   $('#bench-root').innerHTML = `
@@ -754,7 +776,7 @@ function init() {
   updateHeroStats();
   renderScenarioList();
   const sc = currentScenario();
-  state.last = analyzeSnapshot(sc, { rules: state.active });
+  state.last = analyzeSnapshot(sc, { rules: state.active, lang: state.lang });
   state.step = 0;
   renderScenario();
   renderResult();

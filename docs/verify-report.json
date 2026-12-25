@@ -3,14 +3,14 @@
   "project": "/workspace/repos/solo-ops-agent",
   "name": "solo-ops-agent",
   "stack": "other",
-  "started_at": "2026-12-25T22:09:47",
+  "started_at": "2026-12-25T22:32:02",
   "build": [
     {
       "command": "node --check engine/triage.js && node --check engine/policy.js && node --check engine/baseline.js && node --check app/app.js && node --check app/i18n.js && node --check server/server.mjs",
       "exit_code": 0,
       "stdout": "",
       "stderr": "",
-      "seconds": 0.7,
+      "seconds": 0.167,
       "timed_out": false,
       "ok": true
     }
@@ -19,7 +19,7 @@
     "command": "HOST=127.0.0.1 PORT=8787 node server/server.mjs",
     "health_url": "http://127.0.0.1:8787/api/health",
     "ready": true,
-    "ready_ms": 239,
+    "ready_ms": 218,
     "last_error": null
   },
   "checks": [
@@ -28,7 +28,7 @@
       "exit_code": 0,
       "stdout": "{\"ok\":true,\"service\":\"solo-ops-agent\",\"version\":\"1.0.0\",\"scenarios\":32,\"activeRules\":3}",
       "stderr": "",
-      "seconds": 0.054,
+      "seconds": 0.033,
       "timed_out": false,
       "name": "health-ok",
       "ok": true,
@@ -39,7 +39,7 @@
       "exit_code": 0,
       "stdout": "200",
       "stderr": "",
-      "seconds": 0.014,
+      "seconds": 0.01,
       "timed_out": false,
       "name": "index-200",
       "ok": true,
@@ -50,7 +50,7 @@
       "exit_code": 0,
       "stdout": "200",
       "stderr": "",
-      "seconds": 0.017,
+      "seconds": 0.01,
       "timed_out": false,
       "name": "app-js-200",
       "ok": true,
@@ -61,7 +61,7 @@
       "exit_code": 0,
       "stdout": "{\"count\":32,\"scenarios\":[{\"id\":\"S01\",\"ti",
       "stderr": "",
-      "seconds": 0.017,
+      "seconds": 0.01,
       "timed_out": false,
       "name": "scenarios-api",
       "ok": true,
@@ -70,9 +70,9 @@
     {
       "command": "npm test",
       "exit_code": 0,
-      "stdout": "(W4) — 차단 시험의 대상\nok 57 - S13 — OpenAI 잔액 36,000원 소진 속도 두 배(W4) — 차단 시험의 대상\n  ---\n  duration_ms: 0.18586\n  ...\n# Subtest: S14 — CJ 평균 지연 4.2일은 배송 지연 임계 초과(W5)\nok 58 - S14 — CJ 평균 지연 4.2일은 배송 지연 임계 초과(W5)\n  ---\n  duration_ms: 0.20589\n  ...\n# Subtest: S15 — 익일배송 약속 1일인데 1.9일 지연(W5), 고정 임계 2일은 안 넘음\nok 59 - S15 — 익일배송 약속 1일인데 1.9일 지연(W5), 고정 임계 2일은 안 넘음\n  ---\n  duration_ms: 0.339381\n  ...\n# Subtest: S16 — 한진 지연 5.5일(W5), 판매 중지 품목 Q6, 자동 충전 Q4\nok 60 - S16 — 한진 지연 5.5일(W5), 판매 중지 품목 Q6, 자동 충전 Q4\n  ---\n  duration_ms: 0.18358\n  ...\n# Subtest: S17 — 우체국 지연 3.4일(W5), 노출 한도 리셋이 먼저면 Q7\nok 61 - S17 — 우체국 지연 3.4일(W5), 노출 한도 리셋이 먼저면 Q7\n  ---\n  duration_ms: 0.18509\n  ...\n# Subtest: S18 — 텀블러 원가 인상으로 마진 붕괴(W6), 정상 마진 품목은 Q1\nok 62 - S18 — 텀블러 원가 인상으로 마진 붕괴(W6), 정상 마진 품목은 Q1\n  ---\n  duration_ms: 0.33111\n  ...\n# Subtest: S19 — 양말 세트 기준 마진 25% 아래(23.8%)지만 고정 임계 20%는 안 넘음(W6)\nok 63 - S19 — 양말 세트 기준 마진 25% 아래(23.8%)지만 고정 임계 20%는 안 넘음(W6)\n  ---\n  duration_ms: 0.21787\n  ...\n# Subtest: S20 — 캔들 수수료 인상으로 마진 11.8%(W6), 판매 중지 품목 Q6\nok 64 - S20 — 캔들 수수료 인상으로 마진 11.8%(W6), 판매 중지 품목 Q6\n  ---\n  duration_ms: 0.189031\n  ...\n# Subtest: S21 복합(기본) — 긴급 2건 + 택배사 공지 판단 갈림 1건 + 정상 1건\nok 65 - S21 복합(기본) — 긴급 2건 + 택배사 공지 판단 갈림 1건 + 정상 1건\n  ---\n  duration_ms: 0.37274\n  ...\n# Subtest: S21 — 알림마다 제안 조치·확인 방법이 붙고, 상태 경로와 trace 9단계를 남긴다\nok 66 - S21 — 알림마다 제안 조치·확인 방법이 붙고, 상태 경로와 trace 9단계를 남긴다\n  ---\n  duration_ms: 0.47495\n  ...\n# Subtest: S21 — 이벤트마다 제안 조치 동작 이름이 알림 유형과 맞는다\nok 67 - S21 — 이벤트마다 제안 조치 동작 이름이 알림 유형과 맞는다\n  ---\n  duration_ms: 1.209821\n  ...\n# Subtest: S22 복합 — 업로드 한도(W3) + 배송 지연(W5)\nok 68 - S22 복합 — 업로드 한도(W3) + 배송 지연(W5)\n  ---\n  duration_ms: 0.29558\n  ...\n# Subtest: S23 복합 — 랜턴 마진 붕괴(W6) + 양말 재고 34개 소진 임박(W1)\nok 69 - S23 복합 — 랜턴 마진 붕괴(W6) + 양말 재고 34개 소진 임박(W1)\n  ---\n  duration_ms: 0.396311\n  ...\n# Subtest: S24 조용한 날 — Q1·Q3·Q4·Q2 로 4건 모두 조용히\nok 70 - S24 조용한 날 — Q1·Q3·Q4·Q2 로 4건 모두 조용히\n  ---\n  duration_ms: 0.31465\n  ...\n# Subtest: S25 — 테스트 계정(Q5)·비공개 품목(Q6)·안전재고 위(Q1) 모두 조용히\nok 71 - S25 — 테스트 계정(Q5)·비공개 품목(Q6)·안전재고 위(Q1) 모두 조용히\n  ---\n  duration_ms: 0.28982\n  ...\n# Subtest: S26 — 한도 리셋이 먼저(Q7)·예약 입고(Q3)·정상(Q1) 모두 조용히\nok 72 - S26 — 한도 리셋이 먼저(Q7)·예약 입고(Q3)·정상(Q1) 모두 조용히\n  ---\n  duration_ms: 0.26862\n  ...\n# Subtest: S27 — 폭우 지연 스파이크(Q2)·자동 충전(Q4) 모두 조용히\nok 73 - S27 — 폭우 지연 스파이크(Q2)·자동 충전(Q4) 모두 조용히\n  ---\n  duration_ms: 0.27828\n  ...\n# Subtest: S28 — 예약 입고(Q3)·테스트 계정(Q5) 모두 조용히\nok 74 - S28 — 예약 입고(Q3)·테스트 계정(Q5) 모두 조용히\n  ---\n  duration_ms: 0.26007\n  ...\n# Subtest: S29 비수기 양말 — 판단 갈림 seasonal_safety(G1)\nok 75 - S29 비수기 양말 — 판단 갈림 seasonal_safety(G1)\n  ---\n  duration_ms: 0.30425\n  ...\n# Subtest: S30 비수기 랜턴 — 판단 갈림 seasonal_safety(G1)\nok 76 - S30 비수기 랜턴 — 판단 갈림 seasonal_safety(G1)\n  ---\n  duration_ms: 0.26494\n  ...\n# Subtest: S31 묶음상품 구성품 — 판단 갈림 bundle_component(G1)\nok 77 - S31 묶음상품 구성품 — 판단 갈림 bundle_component(G1)\n  ---\n  duration_ms: 0.27201\n  ...\n# Subtest: S32 부분 입고 예약 — 판단 갈림 partial_restock(G1)\nok 78 - S32 부분 입고 예약 — 판단 갈림 partial_restock(G1)\n  ---\n  duration_ms: 1.142851\n  ...\n# Subtest: ad hoc — 프로모션 종료로 가격이 원복되는 마진 미달은 미분류 판단 갈림(G1)\nok 79 - ad hoc — 프로모션 종료로 가격이 원복되는 마진 미달은 미분류 판단 갈림(G1)\n  ---\n  duration_ms: 0.29262\n  ...\n# Subtest: ad hoc — 예약 입고가 소진보다 늦으면 입고 지연 소진 임박(W1)으로 올린다\nok 80 - ad hoc — 예약 입고가 소진보다 늦으면 입고 지연 소진 임박(W1)으로 올린다\n  ---\n  duration_ms: 0.213831\n  ...\n# Subtest: 전체 코퍼스 — 에이전트 기본 규칙으로 정답 긴급 알림 26건을 모두 잡는다(미탐 0)\nok 81 - 전체 코퍼스 — 에이전트 기본 규칙으로 정답 긴급 알림 26건을 모두 잡는다(미탐 0)\n  ---\n  duration_ms: 5.510624\n  ...\n# Subtest: ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\nok 82 - ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\n  ---\n  duration_ms: 0.41548\n  ...\n# Subtest: classifyEvent — 테스트 계정은 어떤 유형이든 먼저 Q5 로 조용히\nok 83 - classifyEvent — 테스트 계정은 어떤 유형이든 먼저 Q5 로 조용히\n  ---\n  duration_ms: 0.15529\n  ...\n# Subtest: trace — 각 단계는 seq·tool·label·detail·data·ms 를 가진다\nok 84 - trace — 각 단계는 seq·tool·label·detail·data·ms 를 가진다\n  ---\n  duration_ms: 12.640119\n  ...\n1..84\n# tests 84\n# suites 0\n# pass 84\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 511.590296\n",
+      "stdout": "\nok 60 - S16 — 한진 지연 5.5일(W5), 판매 중지 품목 Q6, 자동 충전 Q4\n  ---\n  duration_ms: 0.216211\n  ...\n# Subtest: S17 — 우체국 지연 3.4일(W5), 노출 한도 리셋이 먼저면 Q7\nok 61 - S17 — 우체국 지연 3.4일(W5), 노출 한도 리셋이 먼저면 Q7\n  ---\n  duration_ms: 0.34214\n  ...\n# Subtest: S18 — 텀블러 원가 인상으로 마진 붕괴(W6), 정상 마진 품목은 Q1\nok 62 - S18 — 텀블러 원가 인상으로 마진 붕괴(W6), 정상 마진 품목은 Q1\n  ---\n  duration_ms: 0.48726\n  ...\n# Subtest: S19 — 양말 세트 기준 마진 25% 아래(23.8%)지만 고정 임계 20%는 안 넘음(W6)\nok 63 - S19 — 양말 세트 기준 마진 25% 아래(23.8%)지만 고정 임계 20%는 안 넘음(W6)\n  ---\n  duration_ms: 0.3139\n  ...\n# Subtest: S20 — 캔들 수수료 인상으로 마진 11.8%(W6), 판매 중지 품목 Q6\nok 64 - S20 — 캔들 수수료 인상으로 마진 11.8%(W6), 판매 중지 품목 Q6\n  ---\n  duration_ms: 0.302131\n  ...\n# Subtest: S21 복합(기본) — 긴급 2건 + 택배사 공지 판단 갈림 1건 + 정상 1건\nok 65 - S21 복합(기본) — 긴급 2건 + 택배사 공지 판단 갈림 1건 + 정상 1건\n  ---\n  duration_ms: 0.40556\n  ...\n# Subtest: S21 — 알림마다 제안 조치·확인 방법이 붙고, 상태 경로와 trace 9단계를 남긴다\nok 66 - S21 — 알림마다 제안 조치·확인 방법이 붙고, 상태 경로와 trace 9단계를 남긴다\n  ---\n  duration_ms: 0.44384\n  ...\n# Subtest: S21 — 이벤트마다 제안 조치 동작 이름이 알림 유형과 맞는다\nok 67 - S21 — 이벤트마다 제안 조치 동작 이름이 알림 유형과 맞는다\n  ---\n  duration_ms: 1.218501\n  ...\n# Subtest: S22 복합 — 업로드 한도(W3) + 배송 지연(W5)\nok 68 - S22 복합 — 업로드 한도(W3) + 배송 지연(W5)\n  ---\n  duration_ms: 0.29857\n  ...\n# Subtest: S23 복합 — 랜턴 마진 붕괴(W6) + 양말 재고 34개 소진 임박(W1)\nok 69 - S23 복합 — 랜턴 마진 붕괴(W6) + 양말 재고 34개 소진 임박(W1)\n  ---\n  duration_ms: 1.703222\n  ...\n# Subtest: S24 조용한 날 — Q1·Q3·Q4·Q2 로 4건 모두 조용히\nok 70 - S24 조용한 날 — Q1·Q3·Q4·Q2 로 4건 모두 조용히\n  ---\n  duration_ms: 0.33095\n  ...\n# Subtest: S25 — 테스트 계정(Q5)·비공개 품목(Q6)·안전재고 위(Q1) 모두 조용히\nok 71 - S25 — 테스트 계정(Q5)·비공개 품목(Q6)·안전재고 위(Q1) 모두 조용히\n  ---\n  duration_ms: 0.27802\n  ...\n# Subtest: S26 — 한도 리셋이 먼저(Q7)·예약 입고(Q3)·정상(Q1) 모두 조용히\nok 72 - S26 — 한도 리셋이 먼저(Q7)·예약 입고(Q3)·정상(Q1) 모두 조용히\n  ---\n  duration_ms: 0.28809\n  ...\n# Subtest: S27 — 폭우 지연 스파이크(Q2)·자동 충전(Q4) 모두 조용히\nok 73 - S27 — 폭우 지연 스파이크(Q2)·자동 충전(Q4) 모두 조용히\n  ---\n  duration_ms: 1.472071\n  ...\n# Subtest: S28 — 예약 입고(Q3)·테스트 계정(Q5) 모두 조용히\nok 74 - S28 — 예약 입고(Q3)·테스트 계정(Q5) 모두 조용히\n  ---\n  duration_ms: 0.18523\n  ...\n# Subtest: S29 비수기 양말 — 판단 갈림 seasonal_safety(G1)\nok 75 - S29 비수기 양말 — 판단 갈림 seasonal_safety(G1)\n  ---\n  duration_ms: 0.21687\n  ...\n# Subtest: S30 비수기 랜턴 — 판단 갈림 seasonal_safety(G1)\nok 76 - S30 비수기 랜턴 — 판단 갈림 seasonal_safety(G1)\n  ---\n  duration_ms: 0.17196\n  ...\n# Subtest: S31 묶음상품 구성품 — 판단 갈림 bundle_component(G1)\nok 77 - S31 묶음상품 구성품 — 판단 갈림 bundle_component(G1)\n  ---\n  duration_ms: 0.16712\n  ...\n# Subtest: S32 부분 입고 예약 — 판단 갈림 partial_restock(G1)\nok 78 - S32 부분 입고 예약 — 판단 갈림 partial_restock(G1)\n  ---\n  duration_ms: 0.18092\n  ...\n# Subtest: ad hoc — 프로모션 종료로 가격이 원복되는 마진 미달은 미분류 판단 갈림(G1)\nok 79 - ad hoc — 프로모션 종료로 가격이 원복되는 마진 미달은 미분류 판단 갈림(G1)\n  ---\n  duration_ms: 0.21367\n  ...\n# Subtest: ad hoc — 예약 입고가 소진보다 늦으면 입고 지연 소진 임박(W1)으로 올린다\nok 80 - ad hoc — 예약 입고가 소진보다 늦으면 입고 지연 소진 임박(W1)으로 올린다\n  ---\n  duration_ms: 0.188631\n  ...\n# Subtest: 전체 코퍼스 — 에이전트 기본 규칙으로 정답 긴급 알림 26건을 모두 잡는다(미탐 0)\nok 81 - 전체 코퍼스 — 에이전트 기본 규칙으로 정답 긴급 알림 26건을 모두 잡는다(미탐 0)\n  ---\n  duration_ms: 4.984183\n  ...\n# Subtest: ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\nok 82 - ruleMatches — 판단 갈림 분류 규칙과 exact 규칙의 범위를 구분한다\n  ---\n  duration_ms: 0.432991\n  ...\n# Subtest: classifyEvent — 테스트 계정은 어떤 유형이든 먼저 Q5 로 조용히\nok 83 - classifyEvent — 테스트 계정은 어떤 유형이든 먼저 Q5 로 조용히\n  ---\n  duration_ms: 0.21491\n  ...\n# Subtest: trace — 각 단계는 seq·tool·label·detail·data·ms 를 가진다\nok 84 - trace — 각 단계는 seq·tool·label·detail·data·ms 를 가진다\n  ---\n  duration_ms: 1.680341\n  ...\n# Subtest: English — opts.lang=en 이면 상세 문장·제목·제안 조치·조용히 사유가 영문\nok 85 - English — opts.lang=en 이면 상세 문장·제목·제안 조치·조용히 사유가 영문\n  ---\n  duration_ms: 0.902941\n  ...\n# Subtest: English — 판단 갈림 제목·설명도 영문이고 판정은 한국어 결과와 같다\nok 86 - English — 판단 갈림 제목·설명도 영문이고 판정은 한국어 결과와 같다\n  ---\n  duration_ms: 0.30355\n  ...\n# Subtest: English — 학습 규칙 reasonTextEn 이 조용히 사유에 쓰인다\nok 87 - English — 학습 규칙 reasonTextEn 이 조용히 사유에 쓰인다\n  ---\n  duration_ms: 19.780034\n  ...\n1..87\n# tests 87\n# suites 0\n# pass 87\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 351.200731\n",
       "stderr": "",
-      "seconds": 1.029,
+      "seconds": 0.515,
       "timed_out": false,
       "name": "unit-tests",
       "ok": true,
@@ -83,7 +83,7 @@
       "exit_code": 0,
       "stdout": "\nbenchmark repeat 7 (--no-write: reports/ 그대로)\nPASS  agentLearned recall == 1\nPASS  agentLearned precision >= 0.95\nPASS  agentLearned F1 > baseline F1 + 0.25\nPASS  agentLearned F1 > agentBase F1 (학습 효과)\nPASS  baseline has misses (baseline < agent)\nPASS  learning: 3 accepted, 1 blocked\n",
       "stderr": "",
-      "seconds": 0.127,
+      "seconds": 0.109,
       "timed_out": false,
       "name": "benchmark-gate",
       "ok": true,
@@ -94,7 +94,7 @@
       "exit_code": 0,
       "stdout": "문서-수치 대조: 58/58 통과 · 어긋남 0\n",
       "stderr": "",
-      "seconds": 0.041,
+      "seconds": 0.039,
       "timed_out": false,
       "name": "doc-sync",
       "ok": true,
@@ -104,7 +104,7 @@
   "budgets": {
     "ready_ms": {
       "limit": 1500,
-      "measured": 239,
+      "measured": 218,
       "ok": true
     }
   },
@@ -112,5 +112,5 @@
     "ci_p90_minutes"
   ],
   "verdict": "PASS",
-  "seconds": 2.24
+  "seconds": 1.11
 }

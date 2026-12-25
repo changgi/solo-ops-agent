@@ -1,5 +1,5 @@
 export const BENCHMARK = {
-  "generatedAt": "2026-12-25T13:09:15.171Z",
+  "generatedAt": "2026-12-25T13:31:05.568Z",
   "corpus": {
     "scenarios": 32,
     "mustAlert": 26,
@@ -66,12 +66,12 @@ export const BENCHMARK = {
       "scenariosWithFalseAlarm": 31,
       "latencyMs": {
         "n": 224,
-        "mean": 0.003,
-        "sd": 0.03,
+        "mean": 0.001,
+        "sd": 0.006,
         "min": 0,
         "median": 0,
         "p95": 0.01,
-        "max": 0.44
+        "max": 0.06
       },
       "precisionRange": [
         0.221,
@@ -93,25 +93,7 @@ export const BENCHMARK = {
           "precision": 0.221,
           "recall": 0.654,
           "f1": 0.33,
-          "meanLatencyMs": 0.006
-        },
-        {
-          "tp": 17,
-          "fp": 60,
-          "fn": 9,
-          "precision": 0.221,
-          "recall": 0.654,
-          "f1": 0.33,
-          "meanLatencyMs": 0
-        },
-        {
-          "tp": 17,
-          "fp": 60,
-          "fn": 9,
-          "precision": 0.221,
-          "recall": 0.654,
-          "f1": 0.33,
-          "meanLatencyMs": 0
+          "meanLatencyMs": 0.005
         },
         {
           "tp": 17,
@@ -129,7 +111,25 @@ export const BENCHMARK = {
           "precision": 0.221,
           "recall": 0.654,
           "f1": 0.33,
-          "meanLatencyMs": 0.016
+          "meanLatencyMs": 0
+        },
+        {
+          "tp": 17,
+          "fp": 60,
+          "fn": 9,
+          "precision": 0.221,
+          "recall": 0.654,
+          "f1": 0.33,
+          "meanLatencyMs": 0.001
+        },
+        {
+          "tp": 17,
+          "fp": 60,
+          "fn": 9,
+          "precision": 0.221,
+          "recall": 0.654,
+          "f1": 0.33,
+          "meanLatencyMs": 0
         },
         {
           "tp": 17,
@@ -966,12 +966,12 @@ export const BENCHMARK = {
       "scenariosWithFalseAlarm": 5,
       "latencyMs": {
         "n": 224,
-        "mean": 0.068,
-        "sd": 0.057,
+        "mean": 0.052,
+        "sd": 0.036,
         "min": 0.04,
-        "median": 0.05,
-        "p95": 0.1,
-        "max": 0.53
+        "median": 0.04,
+        "p95": 0.08,
+        "max": 0.32
       },
       "precisionRange": [
         0.839,
@@ -993,7 +993,7 @@ export const BENCHMARK = {
           "precision": 0.839,
           "recall": 1,
           "f1": 0.912,
-          "meanLatencyMs": 0.079
+          "meanLatencyMs": 0.065
         },
         {
           "tp": 26,
@@ -1002,7 +1002,7 @@ export const BENCHMARK = {
           "precision": 0.839,
           "recall": 1,
           "f1": 0.912,
-          "meanLatencyMs": 0.079
+          "meanLatencyMs": 0.047
         },
         {
           "tp": 26,
@@ -1011,7 +1011,7 @@ export const BENCHMARK = {
           "precision": 0.839,
           "recall": 1,
           "f1": 0.912,
-          "meanLatencyMs": 0.076
+          "meanLatencyMs": 0.062
         },
         {
           "tp": 26,
@@ -1020,7 +1020,7 @@ export const BENCHMARK = {
           "precision": 0.839,
           "recall": 1,
           "f1": 0.912,
-          "meanLatencyMs": 0.06
+          "meanLatencyMs": 0.048
         },
         {
           "tp": 26,
@@ -1029,7 +1029,7 @@ export const BENCHMARK = {
           "precision": 0.839,
           "recall": 1,
           "f1": 0.912,
-          "meanLatencyMs": 0.073
+          "meanLatencyMs": 0.043
         },
         {
           "tp": 26,
@@ -1038,7 +1038,7 @@ export const BENCHMARK = {
           "precision": 0.839,
           "recall": 1,
           "f1": 0.912,
-          "meanLatencyMs": 0.058
+          "meanLatencyMs": 0.054
         },
         {
           "tp": 26,
@@ -1047,7 +1047,7 @@ export const BENCHMARK = {
           "precision": 0.839,
           "recall": 1,
           "f1": 0.912,
-          "meanLatencyMs": 0.051
+          "meanLatencyMs": 0.047
         }
       ],
       "perScenario": [
@@ -1060,7 +1060,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S02",
@@ -1071,7 +1071,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S03",
@@ -1082,7 +1082,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S04",
@@ -1093,7 +1093,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S05",
@@ -1104,7 +1104,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S06",
@@ -1115,7 +1115,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S07",
@@ -1126,7 +1126,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S08",
@@ -1137,7 +1137,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S09",
@@ -1148,7 +1148,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S10",
@@ -1159,7 +1159,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S11",
@@ -1170,7 +1170,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S12",
@@ -1181,7 +1181,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S13",
@@ -1192,7 +1192,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S14",
@@ -1203,7 +1203,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S15",
@@ -1214,7 +1214,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S16",
@@ -1225,7 +1225,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.07
+          "latencyMs": 0.04
         },
         {
           "id": "S17",
@@ -1236,7 +1236,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S18",
@@ -1247,7 +1247,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.06
+          "latencyMs": 0.07
         },
         {
           "id": "S19",
@@ -1287,7 +1287,7 @@ export const BENCHMARK = {
             }
           ],
           "misses": [],
-          "latencyMs": 0.06
+          "latencyMs": 0.05
         },
         {
           "id": "S22",
@@ -1309,7 +1309,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.06
+          "latencyMs": 0.05
         },
         {
           "id": "S24",
@@ -1320,7 +1320,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S25",
@@ -1342,7 +1342,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.15
         },
         {
           "id": "S27",
@@ -1353,7 +1353,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.06
         },
         {
           "id": "S28",
@@ -1382,7 +1382,7 @@ export const BENCHMARK = {
             }
           ],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S30",
@@ -1400,7 +1400,7 @@ export const BENCHMARK = {
             }
           ],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S31",
@@ -1418,7 +1418,7 @@ export const BENCHMARK = {
             }
           ],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S32",
@@ -1436,7 +1436,7 @@ export const BENCHMARK = {
             }
           ],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         }
       ]
     },
@@ -1456,12 +1456,12 @@ export const BENCHMARK = {
       "scenariosWithFalseAlarm": 1,
       "latencyMs": {
         "n": 224,
-        "mean": 0.075,
-        "sd": 0.152,
+        "mean": 0.056,
+        "sd": 0.05,
         "min": 0.04,
-        "median": 0.05,
-        "p95": 0.1,
-        "max": 2.24
+        "median": 0.04,
+        "p95": 0.15,
+        "max": 0.42
       },
       "precisionRange": [
         0.963,
@@ -1483,7 +1483,7 @@ export const BENCHMARK = {
           "precision": 0.963,
           "recall": 1,
           "f1": 0.981,
-          "meanLatencyMs": 0.058
+          "meanLatencyMs": 0.047
         },
         {
           "tp": 26,
@@ -1492,7 +1492,7 @@ export const BENCHMARK = {
           "precision": 0.963,
           "recall": 1,
           "f1": 0.981,
-          "meanLatencyMs": 0.068
+          "meanLatencyMs": 0.051
         },
         {
           "tp": 26,
@@ -1501,7 +1501,7 @@ export const BENCHMARK = {
           "precision": 0.963,
           "recall": 1,
           "f1": 0.981,
-          "meanLatencyMs": 0.068
+          "meanLatencyMs": 0.048
         },
         {
           "tp": 26,
@@ -1510,7 +1510,7 @@ export const BENCHMARK = {
           "precision": 0.963,
           "recall": 1,
           "f1": 0.981,
-          "meanLatencyMs": 0.063
+          "meanLatencyMs": 0.043
         },
         {
           "tp": 26,
@@ -1519,7 +1519,7 @@ export const BENCHMARK = {
           "precision": 0.963,
           "recall": 1,
           "f1": 0.981,
-          "meanLatencyMs": 0.063
+          "meanLatencyMs": 0.048
         },
         {
           "tp": 26,
@@ -1528,7 +1528,7 @@ export const BENCHMARK = {
           "precision": 0.963,
           "recall": 1,
           "f1": 0.981,
-          "meanLatencyMs": 0.083
+          "meanLatencyMs": 0.056
         },
         {
           "tp": 26,
@@ -1537,7 +1537,7 @@ export const BENCHMARK = {
           "precision": 0.963,
           "recall": 1,
           "f1": 0.981,
-          "meanLatencyMs": 0.126
+          "meanLatencyMs": 0.097
         }
       ],
       "perScenario": [
@@ -1550,7 +1550,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S02",
@@ -1561,7 +1561,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 2.24
+          "latencyMs": 0.05
         },
         {
           "id": "S03",
@@ -1572,7 +1572,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.1
+          "latencyMs": 0.04
         },
         {
           "id": "S04",
@@ -1583,7 +1583,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S05",
@@ -1594,7 +1594,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S06",
@@ -1605,7 +1605,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S07",
@@ -1616,7 +1616,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.08
+          "latencyMs": 0.04
         },
         {
           "id": "S08",
@@ -1627,7 +1627,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.06
         },
         {
           "id": "S09",
@@ -1638,7 +1638,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.04
+          "latencyMs": 0.06
         },
         {
           "id": "S10",
@@ -1682,7 +1682,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S14",
@@ -1693,7 +1693,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.07
+          "latencyMs": 0.04
         },
         {
           "id": "S15",
@@ -1704,7 +1704,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.04
+          "latencyMs": 0.36
         },
         {
           "id": "S16",
@@ -1715,7 +1715,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.07
+          "latencyMs": 0.06
         },
         {
           "id": "S17",
@@ -1726,7 +1726,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.04
         },
         {
           "id": "S18",
@@ -1748,7 +1748,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.09
         },
         {
           "id": "S20",
@@ -1759,7 +1759,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.36
         },
         {
           "id": "S21",
@@ -1788,7 +1788,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.13
+          "latencyMs": 0.05
         },
         {
           "id": "S23",
@@ -1799,7 +1799,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.08
+          "latencyMs": 0.05
         },
         {
           "id": "S24",
@@ -1810,7 +1810,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.42
         },
         {
           "id": "S25",
@@ -1821,7 +1821,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.04
+          "latencyMs": 0.05
         },
         {
           "id": "S26",
@@ -1832,7 +1832,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.04
+          "latencyMs": 0.06
         },
         {
           "id": "S27",
@@ -1843,7 +1843,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.04
+          "latencyMs": 0.15
         },
         {
           "id": "S28",
@@ -1854,7 +1854,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.04
+          "latencyMs": 0.05
         },
         {
           "id": "S29",
@@ -1865,7 +1865,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.32
         },
         {
           "id": "S30",
@@ -1876,7 +1876,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.04
+          "latencyMs": 0.05
         },
         {
           "id": "S31",
@@ -1887,7 +1887,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.11
+          "latencyMs": 0.17
         },
         {
           "id": "S32",
@@ -1898,7 +1898,7 @@ export const BENCHMARK = {
           "fn": 0,
           "falsePositives": [],
           "misses": [],
-          "latencyMs": 0.05
+          "latencyMs": 0.07
         }
       ]
     }
