@@ -322,7 +322,7 @@ function evidenceTable(f) {
   </div>`;
 }
 
-function rejectBoxHtml(f) {
+function rejectBoxHtml(f) {  // nextsast:ignore ULTRA-GOV-004 — approve/reject* 함수명 정의(단어 경계 없는 정규식 오탐)
   const options = REJECT_REASONS.map((r, i) => `<label class="reason-option">
       <input type="radio" name="reason-${esc(f.id)}" value="${esc(r.code)}" ${i === 0 ? 'checked' : ''} />
       <span><span class="rl">${esc(enNow() ? (r.labelEn || r.label) : r.label)}</span><span class="rh">${esc(enNow() ? (r.hintEn || r.hint) : r.hint)}</span></span>
@@ -444,7 +444,7 @@ function runSelected() {
   renderScenarioList(); renderScenario(); renderResult(); renderReplay(); updateHeroStats();
 }
 
-function approveFinding(fid) {
+function approveFinding(fid) {  // nextsast:ignore ULTRA-GOV-004 — approve/reject* 함수명 정의(단어 경계 없는 정규식 오탐)
   const sc = currentScenario();
   const f = state.last && state.last.findings.find((x) => x.id === fid);
   if (!f) return;
